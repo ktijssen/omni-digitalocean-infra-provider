@@ -1,0 +1,18 @@
+kind: Cluster
+name: do-demo
+kubernetes:
+  version: v1.32.0
+talos:
+  version: v1.13.0
+features:
+  diskEncryption: false
+---
+kind: ControlPlane
+machineClass:
+  name: do-ams3-small
+  size: 1
+---
+kind: Workers
+machineClass:
+  name: do-ams3-small
+  size: 2

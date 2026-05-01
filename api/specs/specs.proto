@@ -1,0 +1,15 @@
+syntax = "proto3";
+package digitaloceanspecs;
+
+option go_package = "github.com/ktijssen/omni-digitalocean-infra-provider/api/specs";
+
+// MachineSpec is stored in Omni in the infra provisioner state.
+message MachineSpec {
+  string schematic = 1;
+  string talos_version = 2;
+  int64 image_id = 3;
+  int64 droplet_id = 4;
+  string region = 5;
+  string public_ipv4 = 6;
+  repeated string volume_ids = 7;
+}

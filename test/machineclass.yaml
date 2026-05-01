@@ -1,0 +1,26 @@
+metadata:
+  name: do-ams3-small
+spec:
+  matchLabels: {}
+  infraProviderID: digitalocean
+  providerData: |
+    region: ams3
+    size: s-2vcpu-4gb
+    tags:
+      - environment=dev
+    # ssh_keys entries can be DO key names, numeric IDs, or MD5 fingerprints.
+    # ssh_keys:
+    #   - my-laptop                           # name (looked up via the DO API)
+    #   - "12345678"                          # numeric DO SSH key ID
+    #   - 3b:16:9b:64:00:00:00:00:00:00:00:00:00:00:00:00  # MD5 fingerprint
+    # Block-storage volumes: created and attached per droplet, deleted on deprovision.
+    # volumes:
+    #   - size_gb: 100
+    #     filesystem_type: xfs
+    #     filesystem_label: data
+    #     tags:
+    #       - data-volume
+    ipv6: false
+    monitoring: false
+    backups: false
+    private_networking: true

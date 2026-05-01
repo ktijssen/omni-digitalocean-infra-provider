@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "properties": {
+    "region": {
+      "type": "string",
+      "description": "DigitalOcean region slug (e.g. ams3, nyc1, fra1). Tip: list with `doctl compute region list`."
+    },
+    "size": {
+      "type": "string",
+      "description": "DigitalOcean droplet size slug (e.g. s-2vcpu-4gb). Tip: list with `doctl compute size list`."
+    },
+    "vpc_uuid": {
+      "type": "string",
+      "description": "Optional VPC UUID to attach the droplet to. Tip: list with `doctl vpcs list`."
+    },
+    "ssh_keys": {
+      "type": "array",
+      "description": "Name(s) of SSH keys already uploaded to your DigitalOcean account",
+      "default": [
+        {
+          "name": "" 
+        }
+      ],
+      "items": { 
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the SSH key as shown in `doctl compute ssh-key list` (Talos does not use SSH, but this is required by DigitalOcean)"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional list of DigitalOcean tags applied to the droplet (by default, the provider adds a tag 'omni-managed' to all droplets it creates)"
+    },
+    "additional_volumes": {
+      "type": "array",
+      "description": "Add Volume Block Storage per droplet, attach at create time, and delete on deprovision. Data is NOT preserved across machine replacement.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Volume size in GB"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["ext4", "xfs"],
+            "default": "ext4",
+            "description": "Filesystem type"
+          },
+          "name": {
+            "type": "string",
+            "description": "Optional name for the volume. Defaults to <droplet_name>-vol<index> (must be unique across your account, or the API will return an error)"
+          }
+        },
+        "required": ["size"]
+      }
+    },
+    "ipv6": {
+      "type": "boolean",
+      "description": "Enable IPv6 networking on the droplet"
+    },
+    "monitoring": {
+      "type": "boolean",
+      "description": "Enable DigitalOcean monitoring (does not install an agent on Talos)"
+    },
+    "backups": {
+      "type": "boolean",
+      "description": "Enable DigitalOcean automated backups"
+    },
+    "private_networking": {
+      "type": "boolean",
+      "description": "Enable private networking on the droplet"
+    }
+  },
+  "required": ["region", "size", "ssh_keys"]
+}

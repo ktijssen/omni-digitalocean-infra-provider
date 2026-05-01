@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/kevin/git/github.com/ktijssen/**)",
+      "Read(//home/kevin/git/github.com/siderolabs/**)",
+      "Bash(protoc --version)",
+      "Bash(go version *)",
+      "Bash(go env *)",
+      "Read(//home/kevin/**)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:docs.digitalocean.com)",
+      "WebSearch",
+      "WebFetch(domain:www.pulumi.com)",
+      "Bash(command -v nix nix-shell nix-env apt yum dnf brew)",
+      "Read(//nix/store/q6cwbcd55mlvpn6yg82jkc52kxr0a1v3-system-path/bin/**)",
+      "Bash(nix-shell -p protobuf --run \"protoc --version\")",
+      "Bash(go vet *)",
+      "Bash(make build *)",
+      "Bash(_out/omni-infra-provider-digitalocean --help)",
+      "Bash(docker compose *)",
+      "Bash(docker build *)",
+      "Bash(docker run *)",
+      "Bash(go doc *)",
+      "Bash(make generate *)",
+      "WebFetch(domain:www.nutanix.dev)",
+      "Bash(go get *)",
+      "Bash(go mod *)",
+      "Bash(_out/omni-infra-provider-nutanix --help)"
+    ],
+    "additionalDirectories": [
+      "/home/kevin/git/github.com/ktijssen/omni-nutanix-infra-provider"
+    ]
+  }
+}

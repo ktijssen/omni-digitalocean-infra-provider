@@ -1,0 +1,14 @@
+services:
+  provider:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: image-omni-infra-provider-digitalocean
+    image: omni-infra-provider-digitalocean:dev
+    container_name: omni-infra-provider-digitalocean
+    restart: unless-stopped
+    pull_policy: build
+    environment:
+      DIGITALOCEAN_TOKEN: ${DIGITALOCEAN_TOKEN}
+      OMNI_ENDPOINT: ${OMNI_ENDPOINT}
+      OMNI_SERVICE_ACCOUNT_KEY: ${OMNI_SERVICE_ACCOUNT_KEY}
